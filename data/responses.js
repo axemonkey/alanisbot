@@ -11,23 +11,4 @@ const ironyResponse = [
   'It’s meeting the man of my dreams and then meeting his beautiful wife.',
 ];
 
-const responses = {
-  ironyResponse,
-};
-
-function buildResponses() {
-  const allResponses = [];
-
-  allResponses.irony = [];
-  responses.ironyResponse.forEach((ironyResp) => {
-    allResponses.irony.push(ironyResp);
-  });
-
-  // console.dir(allResponses);
-  return allResponses;
-}
-
-module.exports = function () {
-  const responses = buildResponses();
-  return responses;
-}
+module.exports = { ironyResponse };

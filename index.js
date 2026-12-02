@@ -1,5 +1,5 @@
 const { App } = require('@slack/bolt');
-const responses = require('./data/responses');
+const { ironyResponse } = require('./data/responses');
 
 // change this to configVars if running locally
 const AlanisBot = new App({
@@ -9,42 +9,15 @@ const AlanisBot = new App({
 	socketMode: true,
 });
 
-const IRONY_REGEXP = /(irony|ironic|alanis)/ig;
-const ROLLCALL_REGEXP = /(rollcall|roll call)/ig;
-
-const checkForRollcall = (text) => {
-	if (text) {
-		return ROLLCALL_REGEXP.test(text);
-	}
-	return false;
-};
-
-const checkForIrony = (text) => {
-	if (text) {
-		return IRONY_REGEXP.test(text);
-	}
-	return false;
-};
-
-const getResponse = (type) => {
-	const responsesOfType = responses()[type];
-	const pluckResponse = Math.floor(Math.random() * responsesOfType.length);
-	return responsesOfType[pluckResponse];
-};
+const triggerPattern = /rollcall|roll call|irony|ironic|alanis/i;
 
 AlanisBot.message(async ({ message, say }) => {
-	if (checkForRollcall(message.text)) {
-		const rollcallResponse = getResponse('irony');
-		await say(rollcallResponse);
-	}
-	else if (checkForIrony(message.text)) {
-		// console.log('found IRONY');
-		const alanisResponse = getResponse('irony');
-		await say(alanisResponse);
-	}
+	const { text } = message;
+	if (!text || !triggerPattern.test(text)) return;
+
+	const quote = ironyResponse[Math.floor(Math.random() * ironyResponse.length)];
+	await say(quote);
 });
-
-
 
 console.log('Starting AlanisBot...');
 AlanisBot.start(3001);
